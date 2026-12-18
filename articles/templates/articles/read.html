@@ -1,0 +1,17 @@
+{% extends 'articles/home.html' %}
+
+{% block title %}Article infos{% endblock %}
+
+{% block content %}
+    <article class="article-detail">
+        <a class="back-link" href="{% url 'articles_list' %}">← Back to articles</a>
+        <p class="eyebrow">A Lisguen Journal story</p>
+        <h1>{{ article.title }}</h1>
+        <div class="article-meta">By {{ article.author }} <span aria-hidden="true">·</span> <a href="mailto:{{ article.contact }}">{{ article.contact }}</a></div>
+        <div class="article-body">{{ article.text }}</div>
+        <div class="article-actions">
+            <a class="button" href="{% url 'update' article.id %}">Edit article</a>
+            <a class="text-link danger-link" href="{% url 'delete' article.id %}">Delete</a>
+        </div>
+    </article>
+{% endblock %}

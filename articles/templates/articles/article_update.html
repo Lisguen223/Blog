@@ -1,0 +1,17 @@
+{% extends 'articles/home.html' %}
+
+{% block title %} Update Article{% endblock %}
+
+{% block content %}
+    <section class="form-panel">
+        <a class="back-link" href="{% url 'read' article.id %}">← Back to article</a>
+        <p class="eyebrow">Make it yours</p>
+        <h1>Edit story<span>.</span></h1>
+        <p class="form-intro">Update “{{ article.title }}” and save your changes.</p>
+        <form method="post" class="styled-form" onsubmit="return confirm('Are you sure you want to save the changes?');">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button" type="submit">Save changes <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+{% endblock %}

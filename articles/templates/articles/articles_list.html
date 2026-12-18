@@ -1,0 +1,23 @@
+{% extends 'articles/home.html' %}
+
+{% block title %}All Article{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">The archive</p>
+        <h1>All articles<span>.</span></h1>
+        <p>Browse every story shared with the Lisguen community.</p>
+    </section>
+    <div class="article-grid">
+        {% for article in articles %}
+            <article class="article-card">
+                <div class="card-topline"><span class="article-number">{{ forloop.counter|stringformat:"02d" }}</span><span class="status-pill {% if not article.published %}status-draft{% endif %}">{% if article.published %}Published{% else %}Draft{% endif %}</span></div>
+                <h2><a href="{% url 'read' article.id %}">{{ article.title }}</a></h2>
+                <p>{{ article.text|truncatewords:26 }}</p>
+                <a class="card-link" href="{% url 'read' article.id %}">Read story <span aria-hidden="true">↗</span></a>
+            </article>
+        {% empty %}
+            <div class="empty-state"><h3>No articles yet.</h3><p>Share the first story with the community.</p><a class="button" href="{% url 'create' %}">Write an article</a></div>
+        {% endfor %}
+    </div>
+{% endblock %}

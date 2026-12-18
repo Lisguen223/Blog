@@ -1,0 +1,17 @@
+{% extends 'articles/home.html' %}
+
+{% block title %} Create Article {% endblock %}
+
+{% block content %}
+    <section class="form-panel">
+        <a class="back-link" href="{% url 'home' %}">← Back home</a>
+        <p class="eyebrow">Contribute to the journal</p>
+        <h1>Write a story<span>.</span></h1>
+        <p class="form-intro">Put your thoughts into words and share them with the community.</p>
+        <form method="post" class="styled-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button" type="submit">Publish article <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+{% endblock %}
